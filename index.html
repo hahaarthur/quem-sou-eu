@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b1235">
+<title>Quem sou eu?</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤔</text></svg>">
+<style>
+  :root {
+    --bg: #1b1235;
+    --bg2: #2a1c52;
+    --card: #33246a;
+    --card2: #40308a;
+    --ink: #f6f2ff;
+    --muted: #b9add9;
+    --accent: #ffd23f;
+    --accent-ink: #2b1d00;
+    --pink: #ff6b9d;
+    --green: #4be3a4;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(120% 80% at 50% 0%, var(--bg2), var(--bg) 70%) fixed;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+  #app {
+    max-width: 520px; margin: 0 auto;
+    padding: 20px 16px calc(28px + env(safe-area-inset-bottom));
+    min-height: 100vh; min-height: 100dvh;
+  }
+  h1 { font-size: 2.2rem; margin: 8px 0 2px; text-align: center; letter-spacing: -0.5px; }
+  h1 span { color: var(--accent); }
+  h2 { font-size: 1.05rem; margin: 22px 0 10px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+  p { margin: 6px 0; }
+  .sub { text-align: center; color: var(--muted); margin-bottom: 8px; }
+  .muted { color: var(--muted); font-size: 0.92rem; }
+  .center { text-align: center; }
+
+  button { font: inherit; color: inherit; cursor: pointer; border: 0; }
+  .btn {
+    display: block; width: 100%; padding: 15px 18px; border-radius: var(--radius);
+    background: var(--accent); color: var(--accent-ink); font-weight: 800; font-size: 1.05rem;
+    box-shadow: 0 5px 0 #c79a00; transition: transform .06s, box-shadow .06s;
+  }
+  .btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #c79a00; }
+  .btn.alt { background: var(--card2); color: var(--ink); box-shadow: 0 5px 0 #241750; }
+  .btn.alt:active { box-shadow: 0 1px 0 #241750; }
+  .btn.ghost { background: transparent; box-shadow: none; color: var(--muted); font-weight: 600; padding: 10px; }
+  .btn + .btn { margin-top: 14px; }
+  .btn small { display: block; font-weight: 500; font-size: 0.8rem; opacity: .75; }
+
+  input[type=text], textarea {
+    width: 100%; font: inherit; color: var(--ink); background: var(--card);
+    border: 2px solid transparent; border-radius: 14px; padding: 13px 14px; outline: none;
+  }
+  input[type=text]:focus, textarea:focus { border-color: var(--accent); }
+  ::placeholder { color: #8f82b8; }
+  textarea { min-height: 110px; resize: vertical; }
+
+  .row { display: flex; gap: 8px; }
+  .row .add { flex: 0 0 52px; border-radius: 14px; background: var(--accent); color: var(--accent-ink); font-size: 1.6rem; font-weight: 800; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .chip {
+    background: var(--card2); border-radius: 999px; padding: 8px 8px 8px 14px;
+    display: inline-flex; align-items: center; gap: 8px; font-weight: 600;
+  }
+  .chip button { width: 24px; height: 24px; border-radius: 50%; background: rgba(255,255,255,.14); line-height: 1; }
+
+  .themes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .theme {
+    background: var(--card); border-radius: 16px; padding: 12px 4px; text-align: center;
+    border: 2px solid transparent; font-weight: 600; font-size: 0.88rem;
+  }
+  .theme .e { display: block; font-size: 1.7rem; margin-bottom: 2px; }
+  .theme.on { border-color: var(--accent); background: var(--card2); }
+
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+  .pill { background: var(--card); border-radius: 999px; padding: 7px 14px; font-size: 0.9rem; font-weight: 600; }
+  .pill.btnlike { background: var(--card2); }
+
+  .list { display: grid; gap: 10px; }
+  .who {
+    width: 100%; text-align: left; background: var(--card); border-radius: var(--radius);
+    padding: 16px 18px; font-size: 1.15rem; font-weight: 700;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .who:active { background: var(--card2); }
+
+  .pcard { background: var(--card); border-radius: var(--radius); padding: 14px 18px; }
+  .pcard .name { color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+  .pcard .word { font-size: 1.5rem; font-weight: 800; color: var(--accent); word-break: break-word; }
+  .pcard.me { background: linear-gradient(135deg, #5b2a86, #a23b72); }
+  .pcard.me .name { color: #ffd9ea; }
+  .pcard.me .word { color: #fff; }
+  .pcard.me .word.hidden { letter-spacing: 6px; }
+  .pcard.me button { margin-top: 8px; background: rgba(255,255,255,.18); border-radius: 999px; padding: 7px 14px; font-size: 0.85rem; font-weight: 600; }
+
+  .box { background: var(--card); border-radius: var(--radius); padding: 16px 18px; margin-top: 16px; }
+  .box b { color: var(--accent); }
+  .round { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .round .n { font-size: 1.2rem; font-weight: 800; }
+  .round button { background: var(--accent); color: var(--accent-ink); border-radius: 999px; padding: 10px 16px; font-weight: 800; }
+  .round .back { background: var(--card2); color: var(--ink); padding: 10px 14px; }
+
+  .stage {
+    min-height: calc(100dvh - 60px); display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; gap: 18px; user-select: none;
+  }
+  .stage .big { font-size: clamp(2.6rem, 14vw, 5rem); font-weight: 900; color: var(--accent); line-height: 1.05; word-break: break-word; }
+  .stage .count { font-size: 7rem; font-weight: 900; color: var(--pink); }
+  .stage .emoji { font-size: 4.5rem; }
+  .stage .who-name { font-size: 2rem; font-weight: 800; }
+  .toast {
+    position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+    background: var(--green); color: #05301f; font-weight: 700; padding: 10px 18px; border-radius: 999px;
+    opacity: 0; transition: opacity .2s; pointer-events: none; white-space: nowrap;
+  }
+  .toast.show { opacity: 1; }
+  .err { color: var(--pink); font-weight: 600; min-height: 1.4em; margin-top: 8px; text-align: center; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+
+const THEMES = {
+  objetos: { nome: 'Objetos', e: '🪑', w: ['Guarda-chuva','Escova de dentes','Geladeira','Controle remoto','Travesseiro','Tesoura','Espelho','Relógio','Mochila','Óculos','Chinelo','Panela de pressão','Ventilador','Micro-ondas','Vassoura','Liquidificador','Carregador de celular','Chave','Garrafa térmica','Violão','Bicicleta','Skate','Lanterna','Cadeado','Martelo','Escada','Sofá','Rede de dormir','Abajur','Cafeteira','Papel higiênico','Sabonete','Toalha','Fone de ouvido','Teclado','Caneta','Grampeador','Bola de futebol','Vela','Colher','Churrasqueira','Aspirador de pó','Cotonete','Régua','Capacete'] },
+  animais: { nome: 'Animais', e: '🦁', w: ['Cachorro','Gato','Elefante','Girafa','Capivara','Tamanduá','Onça-pintada','Tucano','Papagaio','Jacaré','Tubarão','Golfinho','Baleia','Polvo','Pinguim','Canguru','Coala','Panda','Leão','Tigre','Zebra','Hipopótamo','Rinoceronte','Macaco','Preguiça','Tatu','Coruja','Morcego','Cobra','Sapo','Tartaruga','Cavalo','Vaca','Porco','Galinha','Ovelha','Abelha','Formiga','Borboleta','Aranha','Caranguejo','Água-viva','Camelo','Urso polar','Flamingo','Pavão','Avestruz','Lhama','Esquilo','Mosquito'] },
+  famosos: { nome: 'Famosos', e: '🌟', w: ['Pelé','Neymar','Ronaldinho Gaúcho','Marta','Ayrton Senna','Xuxa','Silvio Santos','Faustão','Anitta','Ivete Sangalo','Roberto Carlos','Caetano Veloso','Gilberto Gil','Fernanda Montenegro','Wagner Moura','Gisele Bündchen','Rebeca Andrade','Gabriel Medina','Whindersson Nunes','Tatá Werneck','Ana Maria Braga','Galvão Bueno','Lionel Messi','Cristiano Ronaldo','Michael Jackson','Madonna','Beyoncé','Taylor Swift','Shakira','Elvis Presley','Albert Einstein','Leonardo da Vinci','Santos Dumont','Usain Bolt','Michael Jordan','Charlie Chaplin','Marilyn Monroe','Freddie Mercury','Bob Marley','Lady Gaga','Rihanna','Bruno Mars','Zeca Pagodinho','Rita Lee','Chico Buarque','Lewis Hamilton','Oscar Niemeyer','Cleópatra','Napoleão','Dom Pedro I'] },
+  profissoes: { nome: 'Profissões', e: '👩‍🚀', w: ['Médico','Enfermeiro','Dentista','Veterinário','Bombeiro','Policial','Professor','Advogado','Juiz','Engenheiro','Arquiteto','Pedreiro','Eletricista','Encanador','Mecânico','Motorista de ônibus','Piloto de avião','Astronauta','Cozinheiro','Garçom','Padeiro','Açougueiro','Cabeleireiro','Manicure','Fotógrafo','Jornalista','Ator','Cantor','Palhaço','Mágico','Jogador de futebol','Árbitro','Personal trainer','Programador','Youtuber','Carteiro','Gari','Agricultor','Pescador','Salva-vidas','Detetive','Cientista','Farmacêutico','Psicólogo','Cirurgião','Tatuador','DJ','Taxista','Costureira','Apresentador de TV'] },
+  comidas: { nome: 'Comidas', e: '🍕', w: ['Pizza','Hambúrguer','Coxinha','Pastel','Brigadeiro','Pão de queijo','Feijoada','Churrasco','Açaí','Tapioca','Acarajé','Moqueca','Lasanha','Macarrão','Sushi','Cachorro-quente','Batata frita','Pipoca','Sorvete','Chocolate','Bolo de cenoura','Pudim','Paçoca','Beijinho','Arroz e feijão','Farofa','Strogonoff','Empada','Esfiha','Tacos','Panqueca','Omelete','Salada','Sopa','Melancia','Abacaxi','Banana','Manga','Coco','Limão','Ovo frito','Queijo','Presunto','Mortadela','Miojo','Cuscuz','Pamonha','Canjica','Churros','Guaraná'] },
+  lugares: { nome: 'Lugares', e: '🗺️', w: ['Praia','Shopping','Hospital','Escola','Academia','Cinema','Aeroporto','Rodoviária','Supermercado','Padaria','Farmácia','Igreja','Estádio de futebol','Zoológico','Circo','Parque de diversões','Museu','Biblioteca','Cemitério','Delegacia','Banco','Fazenda','Floresta','Deserto','Montanha','Caverna','Ilha deserta','Lua','Fundo do mar','Polo Norte','Rio de Janeiro','Paris','Nova York','Egito','Japão','Amazônia','Cristo Redentor','Torre Eiffel','Muralha da China','Coliseu','Elevador','Banheiro','Cozinha','Sala de aula','Consultório do dentista','Posto de gasolina','Feira','Balada','Casamento','Velório'] },
+  medicina: { nome: 'Medicina', e: '🩺', w: ['Coração','Pulmão','Fígado','Rim','Cérebro','Estômago','Intestino delgado','Pâncreas','Baço','Vesícula biliar','Apêndice','Bexiga','Fêmur','Crânio','Costela','Coluna vertebral','Patela','Clavícula','Diafragma','Bíceps','Tendão de Aquiles','Aorta','Hemácia','Neurônio','Tireoide','Estetoscópio','Bisturi','Seringa','Termômetro','Desfibrilador','Raio-X','Ressonância magnética','Jaleco','Maca','Ambulância','Soro','Gesso','Dipirona','Antibiótico','Anestesia','Gripe','Dengue','Diabetes','Hipertensão','Apendicite','Enxaqueca','Conjuntivite','Catapora','Plantão','Residência médica'] },
+  misturado: { nome: 'Tudo junto', e: '🎲', w: null }
+};
+THEMES.misturado.w = ['objetos','animais','famosos','profissoes','comidas','lugares'].flatMap(k => THEMES[k].w);
+
+/* ---------- utilidades ---------- */
+const $app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function b64e(obj) {
+  const bytes = new TextEncoder().encode(JSON.stringify(obj));
+  let bin = ''; bytes.forEach(b => bin += String.fromCharCode(b));
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function b64d(str) {
+  const bin = atob(str.replace(/-/g, '+').replace(/_/g, '/'));
+  return JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))));
+}
+function rngFrom(str) {
+  let h = 1779033703 ^ str.length;
+  for (let i = 0; i < str.length; i++) { h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; }
+  let a = h >>> 0;
+  return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+}
+function shuffled(arr, seed) {
+  const r = rngFrom(seed), a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function store(key, val) {
+  try {
+    if (val === undefined) return JSON.parse(localStorage.getItem(key) || 'null');
+    localStorage.setItem(key, JSON.stringify(val));
+  } catch (e) { return null; }
+}
+let toastTimer;
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+/* ---------- regras do sorteio ---------- */
+// Todo mundo com o mesmo link (mesma semente) e na mesma rodada calcula o mesmo sorteio,
+// então não precisa de servidor.
+function wordsOf(room) { return room.c && room.c.length ? room.c : THEMES[room.t].w; }
+function assign(room, round) {
+  const pool = shuffled(wordsOf(room), room.k);
+  const n = room.n.length;
+  return room.n.map((_, i) => pool[(round * n + i) % pool.length]);
+}
+function themeLabel(room) {
+  return room.c && room.c.length ? '✏️ Tema próprio' : THEMES[room.t].e + ' ' + THEMES[room.t].nome;
+}
+
+/* ---------- tela inicial ---------- */
+const setup = Object.assign({ names: [], theme: 'objetos', custom: '' }, store('qse:setup') || {});
+if (!THEMES[setup.theme] && setup.theme !== 'custom') setup.theme = 'objetos';
+
+function saveSetup() { store('qse:setup', setup); }
+
+function renderHome(err) {
+  $app.innerHTML = `
+    <h1>Quem sou <span>eu?</span></h1>
+    <p class="sub">Cada um recebe uma coisa secreta.<br>Todo mundo vê a sua, menos você!</p>
+
+    <h2>Quem vai jogar</h2>
+    <form class="row" id="addForm">
+      <input type="text" id="nameIn" placeholder="Nome do jogador" maxlength="20" autocomplete="off" enterkeyhint="done">
+      <button class="add" aria-label="Adicionar">+</button>
+    </form>
+    <div class="chips">${setup.names.map((n, i) => `<span class="chip">${esc(n)}<button data-rm="${i}" aria-label="Remover ${esc(n)}">×</button></span>`).join('')}</div>
+
+    <h2>Tema</h2>
+    <div class="themes">
+      ${Object.entries(THEMES).map(([k, t]) => `<button class="theme ${setup.theme === k ? 'on' : ''}" data-theme="${k}"><span class="e">${t.e}</span>${t.nome}</button>`).join('')}
+      <button class="theme ${setup.theme === 'custom' ? 'on' : ''}" data-theme="custom"><span class="e">✏️</span>Tema próprio</button>
+    </div>
+    ${setup.theme === 'custom' ? `
+      <p class="muted" style="margin-top:12px">Escreva as opções, uma por linha (ou separadas por vírgula). Se quiser surpresa, peça para alguém de fora escrever.</p>
+      <textarea id="customIn" placeholder="Ex.: Vovó&#10;O cachorro do vizinho&#10;Professor de anatomia">${esc(setup.custom)}</textarea>` : ''}
+
+    <div class="err">${err ? esc(err) : ''}</div>
+    <button class="btn" id="goRoom">Criar sala<small>cada um no seu celular, pelo link</small></button>
+    <button class="btn alt" id="goSolo">Jogar em um celular só<small>passando o aparelho</small></button>
+
+    <div class="box muted">
+      <b>Como joga:</b> cada jogador faz perguntas de <b>sim ou não</b> para descobrir o que é
+      (“Eu sou um animal?”, “Eu caibo numa mochila?”). Quem descobrir primeiro ganha!
+    </div>`;
+
+  const nameIn = document.getElementById('nameIn');
+  document.getElementById('addForm').onsubmit = e => {
+    e.preventDefault();
+    const v = nameIn.value.trim();
+    if (!v) return;
+    if (setup.names.some(n => n.toLowerCase() === v.toLowerCase())) return renderHome('Já tem alguém com esse nome.');
+    if (setup.names.length >= 20) return renderHome('Máximo de 20 jogadores.');
+    setup.names.push(v); saveSetup(); renderHome();
+    document.getElementById('nameIn').focus();
+  };
+  $app.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { setup.names.splice(+b.dataset.rm, 1); saveSetup(); renderHome(); });
+  $app.querySelectorAll('[data-theme]').forEach(b => b.onclick = () => { keepCustom(); setup.theme = b.dataset.theme; saveSetup(); renderHome(); });
+  document.getElementById('goRoom').onclick = () => start(false);
+  document.getElementById('goSolo').onclick = () => start(true);
+}
+function keepCustom() {
+  const c = document.getElementById('customIn');
+  if (c) { setup.custom = c.value; saveSetup(); }
+}
+function start(solo) {
+  keepCustom();
+  const pending = document.getElementById('nameIn').value.trim();
+  if (pending && !setup.names.some(n => n.toLowerCase() === pending.toLowerCase())) { setup.names.push(pending); saveSetup(); }
+  if (setup.names.length < 2) return renderHome('Adicione pelo menos 2 jogadores.');
+  const room = { n: setup.names.slice(), t: setup.theme, k: Math.random().toString(36).slice(2, 8) };
+  if (setup.theme === 'custom') {
+    const list = [...new Set(setup.custom.split(/[\n,;]+/).map(s => s.trim()).filter(Boolean))];
+    if (list.length < room.n.length) return renderHome(`O tema próprio precisa de pelo menos ${room.n.length} opções (uma por jogador).`);
+    room.c = list; room.t = 'objetos';
+  }
+  if (solo) return soloStart(room);
+  location.hash = 's=' + b64e(room);
+}
+
+/* ---------- sala (cada um no seu celular) ---------- */
+function roomState(room) { return Object.assign({ me: null, round: 0 }, store('qse:room:' + room.k) || {}); }
+function saveRoomState(room, st) { store('qse:room:' + room.k, st); }
+
+function renderRoom(room) {
+  const st = roomState(room);
+  if (st.me === null || st.me >= room.n.length) return renderPick(room, st);
+  const words = assign(room, st.round);
+  let revealed = false;
+
+  const draw = () => {
+    $app.innerHTML = `
+      <div class="topbar">
+        <span class="pill">${esc(themeLabel(room))}</span>
+        <button class="pill btnlike" id="share">🔗 Convidar</button>
+      </div>
+
+      <div class="pcard me">
+        <div class="name">Você (${esc(room.n[st.me])}) é…</div>
+        <div class="word ${revealed ? '' : 'hidden'}">${revealed ? esc(words[st.me]) : '? ? ?'}</div>
+        <button id="reveal">${revealed ? 'Esconder de novo' : 'Acertei ou desisti: revelar'}</button>
+      </div>
+
+      <h2>Os outros são</h2>
+      <div class="list">
+        ${room.n.map((n, i) => i === st.me ? '' : `<div class="pcard"><div class="name">${esc(n)}</div><div class="word">${esc(words[i])}</div></div>`).join('')}
+      </div>
+
+      <div class="box">
+        <div class="round">
+          <button class="back" id="prev" ${st.round === 0 ? 'disabled style="opacity:.35"' : ''} aria-label="Rodada anterior">◀</button>
+          <span class="n">Rodada ${st.round + 1}</span>
+          <button id="next">Próxima ▶</button>
+        </div>
+        <p class="muted center" style="margin-top:10px">Para sortear de novo, todo mundo toca em <b>Próxima</b> e confere se está na mesma rodada.</p>
+      </div>
+
+      <button class="btn ghost" id="swap">Não sou ${esc(room.n[st.me])} · trocar jogador</button>
+      <button class="btn ghost" id="home">Criar outra sala</button>`;
+
+    document.getElementById('share').onclick = () => share(room);
+    document.getElementById('reveal').onclick = () => {
+      if (!revealed && !confirm('Revelar o que você é?')) return;
+      revealed = !revealed; draw();
+    };
+    document.getElementById('next').onclick = () => { st.round++; saveRoomState(room, st); renderRoom(room); window.scrollTo(0, 0); };
+    document.getElementById('prev').onclick = () => { if (st.round > 0) { st.round--; saveRoomState(room, st); renderRoom(room); } };
+    document.getElementById('swap').onclick = () => { st.me = null; saveRoomState(room, st); renderRoom(room); };
+    document.getElementById('home').onclick = goHome;
+  };
+  draw();
+}
+
+function renderPick(room, st) {
+  $app.innerHTML = `
+    <h1>Quem sou <span>eu?</span></h1>
+    <p class="sub">${esc(themeLabel(room))} · ${room.n.length} jogadores</p>
+    <h2>Quem é você?</h2>
+    <div class="list">
+      ${room.n.map((n, i) => `<button class="who" data-i="${i}">${esc(n)}<span>›</span></button>`).join('')}
+    </div>
+    <p class="muted center" style="margin-top:14px">Escolha o seu nome de verdade, senão você vê a sua própria resposta 👀</p>
+    <button class="btn alt" id="share" style="margin-top:18px">🔗 Mandar o link para a galera</button>
+    <button class="btn ghost" id="home">Criar outra sala</button>`;
+  $app.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { st.me = +b.dataset.i; saveRoomState(room, st); renderRoom(room); });
+  document.getElementById('share').onclick = () => share(room);
+  document.getElementById('home').onclick = goHome;
+}
+
+async function share(room) {
+  const url = location.href;
+  const text = `Bora jogar Quem sou eu? (${room.n.join(', ')})`;
+  try {
+    if (navigator.share) { await navigator.share({ title: 'Quem sou eu?', text, url }); return; }
+    await navigator.clipboard.writeText(url); toast('Link copiado!');
+  } catch (e) {
+    if (e && e.name === 'AbortError') return;
+    prompt('Copie o link e mande para a galera:', url);
+  }
+}
+
+function goHome() {
+  try { history.pushState(null, '', location.pathname + location.search); } catch (e) { /* segue sem mexer no histórico */ }
+  if (location.hash) location.hash = '';
+  renderHome();
+}
+
+/* ---------- um celular só ---------- */
+function soloStart(room) {
+  let round = 0, idx = 0, timer = null;
+  const stage = html => { clearInterval(timer); $app.innerHTML = `<div class="stage">${html}</div>`; };
+
+  const intro = () => {
+    stage(`
+      <div class="emoji">🙈</div>
+      <div class="muted">Rodada ${round + 1} · ${esc(themeLabel(room))}</div>
+      <div>Vez de</div>
+      <div class="who-name">${esc(room.n[idx])}</div>
+      <p>${esc(room.n[idx])}, encoste o celular na testa com a tela virada <b>para os outros</b>.</p>
+      <button class="btn" id="go">Estou pronto(a)</button>
+      <button class="btn ghost" id="quit">Sair</button>`);
+    document.getElementById('go').onclick = countdown;
+    document.getElementById('quit').onclick = renderHome.bind(null, '');
+  };
+  const countdown = () => {
+    let c = 3;
+    stage(`<div class="muted">Vire a tela para os outros…</div><div class="count" id="c">3</div>`);
+    timer = setInterval(() => {
+      c--;
+      if (c <= 0) return show();
+      document.getElementById('c').textContent = c;
+    }, 1000);
+  };
+  const show = () => {
+    const word = assign(room, round)[idx];
+    const last = idx === room.n.length - 1;
+    stage(`
+      <div class="muted">${esc(room.n[idx])} é…</div>
+      <div class="big">${esc(word)}</div>
+      <p class="muted">Galera: decorem! Depois alguém (que não seja ${esc(room.n[idx])}) toca no botão.</p>
+      <button class="btn" id="nx">${last ? 'Todo mundo viu · começar!' : 'Esconder e passar adiante'}</button>`);
+    document.getElementById('nx').onclick = () => { if (last) playing(); else { idx++; intro(); } };
+  };
+  const playing = () => {
+    stage(`
+      <div class="emoji">🤔</div>
+      <div class="who-name">Valendo!</div>
+      <p>Cada um faz perguntas de <b>sim ou não</b> na sua vez até descobrir o que é.</p>
+      <button class="btn" id="again">Nova rodada</button>
+      <button class="btn alt" id="reveal">Mostrar todas as respostas</button>
+      <button class="btn ghost" id="quit">Sair</button>`);
+    document.getElementById('again').onclick = () => { round++; idx = 0; intro(); };
+    document.getElementById('quit').onclick = renderHome.bind(null, '');
+    document.getElementById('reveal').onclick = () => {
+      if (!confirm('Mostrar o que cada um é? Só faça isso no fim da rodada.')) return;
+      const words = assign(room, round);
+      clearInterval(timer);
+      $app.innerHTML = `
+        <h2>Rodada ${round + 1}</h2>
+        <div class="list">${room.n.map((n, i) => `<div class="pcard"><div class="name">${esc(n)}</div><div class="word">${esc(words[i])}</div></div>`).join('')}</div>
+        <button class="btn" id="again" style="margin-top:20px">Nova rodada</button>
+        <button class="btn ghost" id="quit">Sair</button>`;
+      document.getElementById('again').onclick = () => { round++; idx = 0; intro(); };
+      document.getElementById('quit').onclick = renderHome.bind(null, '');
+    };
+  };
+  window.scrollTo(0, 0);
+  intro();
+}
+
+/* ---------- rotas ---------- */
+function route() {
+  const m = location.hash.match(/^#s=(.+)$/);
+  if (m) {
+    try {
+      const room = b64d(m[1]);
+      const ok = room && Array.isArray(room.n) && room.n.length >= 2 && room.n.length <= 20 &&
+        room.n.every(n => typeof n === 'string') && typeof room.k === 'string' &&
+        (THEMES[room.t] || (Array.isArray(room.c) && room.c.length >= room.n.length)) &&
+        (!room.c || (Array.isArray(room.c) && room.c.every(w => typeof w === 'string')));
+      if (ok) { if (!THEMES[room.t]) room.t = 'objetos'; return renderRoom(room); }
+    } catch (e) { /* link inválido: cai na tela inicial */ }
+    return renderHome('Esse link de sala não é válido. Crie uma sala nova.');
+  }
+  renderHome();
+}
+window.addEventListener('hashchange', route);
+window.addEventListener('popstate', route);
+route();
+</script>
+</body>
+</html>
